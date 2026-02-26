@@ -1,46 +1,68 @@
-// File: src/components/Hero.jsx
-'use client';
-
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { Sparkles } from 'lucide-react';
+import { useSiteContent } from '../content/siteContent';
+
+const MotionDiv = motion.div;
 
 export default function Hero() {
+  const { homeHero, trustMarks } = useSiteContent();
+
   return (
-    <section
-      id="hero"
-      className="relative h-screen bg-[url('/bg-1.jpeg')] bg-cover bg-center"
-    >
-      {/* Dark overlay */}
-      <div className="absolute inset-0 bg-black/60"></div>
-
-      {/* Content */}
-      <div className="relative z-10 flex flex-col items-start justify-center h-full px-6 lg:px-20">
-        <motion.h1
-          className="text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-4"
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1 }}
+    <section className="page-hero section-space">
+      <div className="container-main grid gap-10 lg:grid-cols-[1fr_0.95fr] lg:items-center">
+        <MotionDiv
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55 }}
         >
-          Transform Data<br />Into Decisions
-        </motion.h1>
+          <p className="section-kicker">{homeHero.eyebrow}</p>
+          <h1 className="hero-title mt-4">{homeHero.title}</h1>
+          <p className="hero-copy mt-5">{homeHero.description}</p>
 
-        <motion.p
-          className="mt-4 text-lg text-gray-200 max-w-xl"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6, duration: 0.8 }}
-        >
-          Build scalable pipelines, gain real-time insights, and drive decision-making across your organization.
-        </motion.p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link to="/contact" className="btn-main">
+              {homeHero.primaryCta}
+            </Link>
+            <Link to="/services" className="btn-soft">
+              {homeHero.secondaryCta}
+            </Link>
+          </div>
 
-        <motion.a
-          href="#contact"
-          className="mt-8 inline-block px-8 py-3 bg-neutralDark text-white font-semibold rounded-md shadow-lg hover:shadow-xl transition"
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 1.2, duration: 0.6 }}
+          <div className="mt-8 grid gap-3 sm:grid-cols-3">
+            {homeHero.stats.map((item) => (
+              <article key={item.label} className="stat-card">
+                <p className="text-2xl font-bold text-brandInk">{item.value}</p>
+                <p className="mt-1 text-xs uppercase tracking-[0.15em] text-brandMuted">{item.label}</p>
+              </article>
+            ))}
+          </div>
+        </MotionDiv>
+
+        <MotionDiv
+          className="visual-panel"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.62, delay: 0.14 }}
         >
-          Request a Consultation
-        </motion.a>
+          <img src={homeHero.image} alt={homeHero.imageAlt} className="hero-photo" loading="lazy" />
+        </MotionDiv>
+      </div>
+
+      <div className="container-main mt-8">
+        <div className="trust-bar">
+          <p className="inline-flex items-center gap-2 text-sm font-semibold text-brandInk">
+            <Sparkles size={16} className="text-brandAccent" />
+            Built for teams that ship mission-critical software.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {trustMarks.map((item) => (
+              <span key={item} className="chip chip-bright">
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

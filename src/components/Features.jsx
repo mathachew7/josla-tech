@@ -1,66 +1,48 @@
-// File: src/components/Features.jsx
-'use client';
-
-import { Globe, Code, Smartphone, Database, GitMerge, Cloud } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { useSiteContent } from '../content/siteContent';
 
-const features = [
-  {
-    icon: <Globe className="w-14 h-14 text-primary mb-4" />,  
-    title: 'Web Development',
-    description: 'Modern, responsive websites built with the latest technologies for performance and scalability.',
-  },
-  {
-    icon: <Code className="w-14 h-14 text-primary mb-4" />,  
-    title: 'Software Engineering',
-    description: 'Custom software solutions, from enterprise applications to automation tools, tailored to your needs.',
-  },
-  {
-    icon: <Smartphone className="w-14 h-14 text-primary mb-4" />,  
-    title: 'Mobile App Development',
-    description: 'Native and cross-platform mobile apps that deliver seamless user experiences on iOS and Android.',
-  },
-  {
-    icon: <Database className="w-14 h-14 text-primary mb-4" />,  
-    title: 'Data Engineering',
-    description: 'End-to-end pipelines to collect, process, and visualize data for actionable insights.',
-  },
-  {
-    icon: <GitMerge className="w-14 h-14 text-primary mb-4" />,  
-    title: 'DevOps & Automation',
-    description: 'CI/CD pipelines, infrastructure as code, and automated workflows for reliable deployments.',
-  },
-  {
-    icon: <Cloud className="w-14 h-14 text-primary mb-4" />,  
-    title: 'Cloud Architecture',
-    description: 'Scalable, secure deployments on AWS, GCP, or Azure to handle any workload.',
-  },
-];
+const MotionArticle = motion.article;
 
 export default function Features() {
+  const { services } = useSiteContent();
+
   return (
-    <section id="features" className="pt-16 pb-12 bg-gradient-to-b from-neutralLight to-white">
-      <div className="max-w-7xl mx-auto px-6">
-        <h2 className="text-4xl lg:text-5xl font-extrabold text-neutralDark mb-12 text-center">
-          Our Core Services
-        </h2>
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map(({ icon, title, description }, idx) => (
-            <motion.div
-              key={title}
-              className="relative bg-white p-10 rounded-3xl shadow-md hover:shadow-xl transition-transform transform hover:-translate-y-2"
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: idx * 0.1, duration: 0.6 }}
+    <section className="section-space">
+      <div className="container-main">
+        <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="section-kicker">Services</p>
+            <h2 className="section-title mt-3">Engineering, cloud, AI, and modernization services</h2>
+          </div>
+          <Link to="/services" className="inline-flex items-center gap-2 text-sm font-semibold text-brandPrimary hover:text-brandInk">
+            View all capabilities
+            <ArrowUpRight size={15} />
+          </Link>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {services.map((service, index) => (
+            <MotionArticle
+              key={service.title}
+              className="panel-light p-6"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.4, delay: index * 0.06 }}
             >
-              {/* Accent border */}
-              <div className="absolute top-0 left-0 h-1 w-20 bg-primary rounded-b-lg"></div>
-              <div className="flex flex-col items-center">
-                {icon}
-                <h3 className="text-xl font-semibold text-neutralDark mb-3">{title}</h3>
-                <p className="text-gray-600 text-center leading-relaxed">{description}</p>
-              </div>
-            </motion.div>
+              <h3 className="font-display text-2xl text-brandInk">{service.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-brandMuted">{service.summary}</p>
+              <ul className="mt-4 space-y-2 text-sm text-brandInk/90">
+                {service.bullets.map((bullet) => (
+                  <li key={bullet} className="flex items-start gap-2">
+                    <span className="mt-[8px] h-1.5 w-1.5 rounded-full bg-brandSecondary" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </MotionArticle>
           ))}
         </div>
       </div>

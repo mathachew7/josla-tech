@@ -1,95 +1,78 @@
-'use client';
-
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
+import BrandLogo from './BrandLogo';
+import { useSiteContent } from '../content/siteContent';
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
+  const { mainNav } = useSiteContent();
+  const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 14);
     window.addEventListener('scroll', onScroll);
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Transparent at top (white text/icons), solid white & shadow after scroll (black text/icons)
-  const bgClass = scrolled ? 'bg-white shadow-md' : 'bg-transparent';
-  const textClass = scrolled ? 'text-black' : 'text-white';
-  const iconBg = scrolled ? 'bg-black' : 'bg-white';
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
 
   return (
-    <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${bgClass}`}>
-      <div className="max-w-7xl mx-auto flex items-center justify-between py-4 px-6">
-        {/* Left: Logo + Nav */}
-        <div className="flex items-center space-x-12">
-          <a href="/" className={`${textClass} text-2xl font-bold transition-opacity`}>
-            Josla Tech
-          </a>
-          <nav className="hidden md:flex space-x-8">
-            {['Features', 'Pricing', 'About', 'Contact'].map(item => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase()}`}
-                className={`${textClass} font-medium hover:text-accent transition`}
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div className={`container-main mt-4 rounded-2xl border px-4 py-3 transition-all md:px-6 ${scrolled ? 'header-glass shadow-soft' : 'header-soft'}`}>
+        <div className="flex items-center justify-between gap-4">
+          <BrandLogo />
+
+          <nav className="hidden items-center gap-2 xl:flex">
+            {mainNav.map((item) => (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                className={({ isActive }) =>
+                  `nav-pill ${isActive ? 'nav-pill-active' : ''}`
+                }
               >
-                {item}
-              </a>
+                {item.label}
+              </NavLink>
             ))}
           </nav>
-        </div>
 
-        {/* Right: CTA + Mobile Toggle */}
-        <div className="flex items-center space-x-4">
-          <a
-            href="#contact"
-            className={`${scrolled ? 'bg-neutralDark text-white' : 'bg-white text-neutralDark'} px-5 py-2 font-semibold rounded-md transition`}
-          >
-            Get a Quote
-          </a>
-
-          <button
-            className="md:hidden focus:outline-none"
-            onClick={() => setMenuOpen(open => !open)}
-            aria-label="Toggle menu"
-          >
-            <div className="space-y-1.5">
-              <span
-                className={`block w-6 h-0.5 ${iconBg} transition-transform duration-300 ${menuOpen ? 'rotate-45 translate-y-1.5' : ''}`}
-              />
-              <span
-                className={`block w-6 h-0.5 ${iconBg} transition-opacity duration-300 ${menuOpen ? 'opacity-0' : ''}`}
-              />
-              <span
-                className={`block w-6 h-0.5 ${iconBg} transition-transform duration-300 ${menuOpen ? '-rotate-45 -translate-y-1.5' : ''}`}
-              />
-            </div>
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile menu */}
-      <div
-        className={`md:hidden fixed inset-x-0 top-full bg-white transition-transform duration-300 ${menuOpen ? 'translate-y-0' : '-translate-y-full'}`}
-      >
-        <nav className="flex flex-col items-center py-6 space-y-4">
-          {['Features', 'Pricing', 'About', 'Contact'].map(item => (
-            <a
-              key={item}
-              href={`#${item.toLowerCase()}`}
-              className="text-black font-medium hover:text-accent transition"
-              onClick={() => setMenuOpen(false)}
+          <div className="flex items-center gap-2">
+            <NavLink to="/contact" className="btn-main hidden sm:inline-flex">
+              Start Project
+            </NavLink>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-brandLine bg-white text-brandInk xl:hidden"
+              aria-label="Toggle navigation"
+              aria-expanded={menuOpen}
             >
-              {item}
-            </a>
-          ))}
-          <a
-            href="#contact"
-            className="mt-4 px-6 py-2 bg-neutralDark text-white font-semibold rounded-md hover:bg-neutralDark/90 transition"
-            onClick={() => setMenuOpen(false)}
-          >
-            Get a Quote
-          </a>
-        </nav>
+              {menuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
+        </div>
+
+        <div className={`xl:hidden ${menuOpen ? 'mt-4 block' : 'hidden'}`}>
+          <div className="rounded-xl border border-brandLine bg-white p-3">
+            <nav className="grid gap-2">
+              {mainNav.map((item) => (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  className={({ isActive }) =>
+                    `rounded-lg px-3 py-2 text-sm font-medium text-brandInk transition ${isActive ? 'bg-brandPrimary text-white' : 'bg-white hover:bg-brandSoft'}`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </nav>
+          </div>
+        </div>
       </div>
     </header>
   );

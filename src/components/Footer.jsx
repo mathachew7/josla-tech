@@ -1,74 +1,55 @@
-'use client';
-
-import { Facebook, Twitter, Linkedin, Mail, Star, Phone } from 'lucide-react';
+import { NavLink } from 'react-router-dom';
+import BrandLogo from './BrandLogo';
+import { useSiteContent } from '../content/siteContent';
 
 export default function Footer() {
+  const { company, legalNav, mainNav } = useSiteContent();
+
   return (
-    <footer className="bg-neutralDark text-neutralLight">
-      <div className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-        {/* Services */}
+    <footer className="mt-20 border-t border-brandLine bg-white/80 backdrop-blur-sm">
+      <div className="container-main grid gap-8 py-12 md:grid-cols-[1.2fr_0.8fr]">
         <div>
-          <h4 className="font-semibold mb-4 text-lg">Services</h4>
-          <ul className="space-y-2">
-            <li><a href="#features" className="hover:text-accent transition">Data Engineering</a></li>
-            <li><a href="#pricing" className="hover:text-accent transition">AI & ML</a></li>
-            <li><a href="#about" className="hover:text-accent transition">Cloud Architecture</a></li>
-          </ul>
+          <BrandLogo />
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-brandMuted">
+            Josla Tech builds software products, cloud systems, and AI-enabled platforms for teams scaling digital operations.
+          </p>
+          <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-brandInk">
+            <span className="chip">Call: {company.phone}</span>
+            <span className="chip">Email: {company.email}</span>
+            <span className="chip">{company.headquarters}</span>
+          </div>
         </div>
 
-        {/* Company */}
-        <div>
-          <h4 className="font-semibold mb-4 text-lg">Company</h4>
-          <ul className="space-y-2">
-            <li><a href="#about" className="hover:text-accent transition">About Us</a></li>
-            <li><a href="#team" className="hover:text-accent transition">Team</a></li>
-            <li><a href="#careers" className="hover:text-accent transition">Careers</a></li>
-          </ul>
-        </div>
-
-        {/* Resources */}
-        <div>
-          <h4 className="font-semibold mb-4 text-lg">Resources</h4>
-          <ul className="space-y-2">
-            <li><a href="#blog" className="hover:text-accent transition">Blog</a></li>
-            <li><a href="#docs" className="hover:text-accent transition">Documentation</a></li>
-            <li><a href="#faq" className="hover:text-accent transition">FAQ</a></li>
-          </ul>
-        </div>
-
-        {/* Contact & Subscribe */}
-        <div>
-          <h4 className="font-semibold mb-4 text-lg">Get in Touch</h4>
-          <ul className="space-y-2 text-sm">
-            <li><Mail className="inline-block mr-2 text-primary" /> support@joslatech.com</li>
-            <li><Phone className="inline-block mr-2 text-primary" /> +1 (314) 215-8155</li>
-
-          </ul>
-          <div className="mt-6">
-            <p className="text-sm mb-2">Subscribe to our newsletter:</p>
-            <div className="flex">
-              <input
-                type="email"
-                placeholder="Your email"
-                className="flex-1 px-4 py-2 rounded-l-md border-t mr-0 border-b border-l border-neutralLight border-neutralDark focus:outline-none"
-              />
-              <button className="px-4 py-2 bg-primary text-white font-semibold rounded-r-md hover:bg-accent transition">
-                Subscribe
-              </button>
+        <div className="grid gap-6 sm:grid-cols-2">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brandMuted">Company</p>
+            <div className="mt-3 grid gap-2 text-sm">
+              {mainNav.map((item) => (
+                <NavLink key={item.path} to={item.path} className="footer-link">
+                  {item.label}
+                </NavLink>
+              ))}
             </div>
           </div>
-          <div className="mt-6 flex space-x-4">
-            <a href="#" className="hover:text-accent transition"><Facebook /></a>
-            <a href="#" className="hover:text-accent transition"><Twitter /></a>
-            <a href="#" className="hover:text-accent transition"><Linkedin /></a>
+
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brandMuted">Legal</p>
+            <div className="mt-3 grid gap-2 text-sm">
+              {legalNav.map((item) => (
+                <NavLink key={item.path} to={item.path} className="footer-link">
+                  {item.label}
+                </NavLink>
+              ))}
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="border-t border-neutralDark/50 py-4 text-center text-xs text-neutralLight/70 flex items-center justify-center space-x-1">
-        <Star className="w-4 h-4 text-accent animate-pulse" />
-        <span>© {new Date().getFullYear()} <span className="font-bold text-white">Josla Tech LLC</span>. All rights reserved.</span>
-        <Star className="w-4 h-4 text-accent animate-pulse" />
+      <div className="border-t border-brandLine/70 py-4">
+        <div className="container-main flex flex-wrap items-center justify-between gap-2 text-xs text-brandMuted">
+          <p>© {new Date().getFullYear()} Josla Tech LLC. All rights reserved.</p>
+          <p>{company.availability}</p>
+        </div>
       </div>
     </footer>
   );

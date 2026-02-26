@@ -1,67 +1,42 @@
-// File: src/components/WhoAreWe.jsx
-'use client';
-
-import { Users, Flag, Eye } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useSiteContent } from '../content/siteContent';
 
-const infoItems = [
-  {
-    img: '/who.jpg',
-    icon: <Users className="w-14 h-14 text-white mb-4" />, 
-    title: 'Our People',
-    text: 'Our team of seasoned data engineers, AI specialists, and cloud architects bring decades of experience to every project, ensuring reliable and innovative solutions.',
-  },
-  {
-    img: '/who2.jpg',
-    icon: <Flag className="w-14 h-14 text-white mb-4" />, 
-    title: 'Our Mission',
-    text: 'To empower organizations with scalable, secure, and AI-driven data pipelines that unlock actionable insights and drive strategic growth.',
-  },
-  {
-    img: '/who3.jpg',
-    icon: <Eye className="w-14 h-14 text-white mb-4" />, 
-    title: 'Our Vision',
-    text: 'To be the trusted global partner for enterprise data transformation, pioneering solutions that shape the future of data-driven decision-making.',
-  },
-];
+const MotionArticle = motion.article;
 
 export default function WhoAreWe() {
-  return (
-    <section id="who-are-we" className="py-20 bg-neutralLight">
-      <div className="max-w-7xl mx-auto px-6 text-neutralDark">
-        <motion.h2
-          className="text-5xl md:text-6xl font-extrabold text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          Who We Are
-        </motion.h2>
+  const { businessPillars, sectionImages } = useSiteContent();
 
-        <div className="grid gap-10 sm:grid-cols-1 md:grid-cols-3">
-          {infoItems.map(({ img, icon, title, text }, idx) => (
-            <motion.div
-              key={idx}
-              className="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-transform transform hover:-translate-y-3"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.2, duration: 0.6 }}
+  return (
+    <section className="section-space">
+      <div className="container-main grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
+        <div className="panel-light p-6 md:p-8">
+          <p className="section-kicker">Why Teams Pick Us</p>
+          <h2 className="section-title mt-3">A real IT product team, not a handoff-heavy vendor model</h2>
+          <p className="section-copy mt-4">
+            We operate as a core extension of your product and engineering organization with direct ownership of architecture, implementation quality, and release outcomes.
+          </p>
+          <img
+            src={sectionImages.about}
+            alt="Software development team discussing architecture"
+            className="section-photo mt-6"
+            loading="lazy"
+          />
+        </div>
+
+        <div className="grid gap-4">
+          {businessPillars.map((pillar, index) => (
+            <MotionArticle
+              key={pillar.title}
+              className="panel-light p-6"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.42, delay: index * 0.08 }}
             >
-              {/* Card Image */}
-              <div className="h-48 w-full overflow-hidden">
-                <img
-                  src={img}
-                  alt={title}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              {/* Icon & Content */}
-              <div className="p-8 bg-neutralDark">
-                <div className="flex justify-center">{icon}</div>
-                <h3 className="text-2xl font-semibold text-white mb-3 text-center">{title}</h3>
-                <p className="text-white/80 leading-relaxed text-center">{text}</p>
-              </div>
-            </motion.div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brandPrimary">0{index + 1}</p>
+              <h3 className="mt-2 font-display text-2xl text-brandInk">{pillar.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-brandMuted">{pillar.copy}</p>
+            </MotionArticle>
           ))}
         </div>
       </div>

@@ -1,21 +1,25 @@
-// File: src/layout/App.jsx
-import React from 'react'
-import { Outlet } from 'react-router-dom'
-import Header from '../components/Header'
-import Footer from '../components/Footer'
-import '../styles/globals.css'
+import { Outlet, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
+import Header from '../components/Header';
+import Footer from '../components/Footer';
+import '../styles/globals.css';
 
 export default function App() {
+  const location = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [location.pathname]);
+
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-b from-neutralLight to-white text-neutralDark">
+    <div className="site-root">
+      <div className="bg-decor bg-decor-a" aria-hidden="true" />
+      <div className="bg-decor bg-decor-b" aria-hidden="true" />
       <Header />
-      <main className="flex-grow">
-        {/* Wrap sections with consistent spacing */}
-        <div className="space-y-20">
-          <Outlet />
-        </div>
+      <main className="pt-24 md:pt-28">
+        <Outlet />
       </main>
       <Footer />
     </div>
-  )
+  );
 }
