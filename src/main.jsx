@@ -1,16 +1,17 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import './styles/globals.css'
-import { BrowserRouter } from 'react-router-dom'
-import AppRoutes from './routes/AppRoutes'
-import { SiteContentProvider } from './content/siteContent'
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './styles/globals.css';
+
+function App() {
+  return (
+    <main className="app-shell">
+      <h1>Hello world</h1>
+    </main>
+  );
+}
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <SiteContentProvider>
-      <BrowserRouter>
-        <AppRoutes />
-      </BrowserRouter>
-    </SiteContentProvider>
-  </React.StrictMode>
-)
+    <App />
+  </React.StrictMode>,
+);

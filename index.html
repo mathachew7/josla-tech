@@ -5,16 +5,1391 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Josla Tech is a software development and IT engineering company focused on web, mobile, cloud, and AI product delivery."
+      content="Josla Tech LLC is an AI and automation studio building custom AI systems, autonomous agents, and intelligent automation for ambitious businesses."
     />
+    <title>Josla Tech LLC | AI & Automation Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
       rel="stylesheet"
     />
-    <title>Josla Tech | Software Development & IT Engineering</title>
+    <style>
+      :root {
+        --bg: #080b12;
+        --surface: #0d1117;
+        --surface-2: #101621;
+        --text: #e8eaf2;
+        --muted: #5a6180;
+        --accent: #00e5c0;
+        --accent-2: #7c5fff;
+        --border: rgba(255, 255, 255, 0.06);
+        --max-width: 1180px;
+        --transition: 0.3s ease;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background:
+          radial-gradient(circle at top center, rgba(124, 95, 255, 0.12), transparent 32%),
+          radial-gradient(circle at 80% 10%, rgba(0, 229, 192, 0.08), transparent 24%),
+          var(--bg);
+        color: var(--text);
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      canvas,
+      svg {
+        display: block;
+      }
+
+      .page-shell {
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      .container {
+        width: min(var(--max-width), calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .section {
+        position: relative;
+        padding: 110px 0;
+      }
+
+      .section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+        color: var(--accent-2);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .section-label::before,
+      .section-label::after {
+        content: "";
+        width: 34px;
+        height: 1px;
+        background: rgba(124, 95, 255, 0.42);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin: 0;
+        font-family: "Space Grotesk", sans-serif;
+        letter-spacing: -0.04em;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      .eyebrow-wordmark {
+        color: var(--accent);
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .site-header {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 100;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        background: rgba(8, 11, 18, 0.85);
+        backdrop-filter: blur(12px);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-height: 78px;
+      }
+
+      .header-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--accent);
+        border-radius: 999px;
+        padding: 12px 20px;
+        color: var(--accent);
+        font-size: 14px;
+        font-weight: 700;
+        transition: background var(--transition), color var(--transition), box-shadow var(--transition),
+          transform var(--transition);
+      }
+
+      .header-cta:hover {
+        background: var(--accent);
+        color: var(--bg);
+        box-shadow: 0 0 24px rgba(0, 229, 192, 0.18);
+        transform: translateY(-1px);
+      }
+
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 120px 0 70px;
+      }
+
+      .hero-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.9;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(8, 11, 18, 0.38) 0%, rgba(8, 11, 18, 0.76) 75%, rgba(8, 11, 18, 0.98) 100%);
+        pointer-events: none;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .hero-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--accent-2);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .hero-label::before,
+      .hero-label::after {
+        content: "";
+        width: 42px;
+        height: 1px;
+        background: rgba(124, 95, 255, 0.45);
+      }
+
+      .hero h1 {
+        max-width: 960px;
+        margin-top: 26px;
+        font-size: clamp(36px, 7vw, 68px);
+        line-height: 1.1;
+      }
+
+      .hero-copy {
+        max-width: 580px;
+        margin-top: 22px;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.75;
+      }
+
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+        margin-top: 38px;
+      }
+
+      .primary-button,
+      .form-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 8px;
+        padding: 14px 32px;
+        background: var(--accent);
+        color: var(--bg);
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+      }
+
+      .primary-button:hover,
+      .form-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 32px rgba(0, 229, 192, 0.22);
+        filter: brightness(1.03);
+      }
+
+      .secondary-link {
+        color: var(--muted);
+        font-size: 15px;
+        font-weight: 500;
+        transition: color var(--transition);
+      }
+
+      .secondary-link:hover {
+        color: var(--text);
+        text-decoration: underline;
+        text-underline-offset: 6px;
+      }
+
+      .scroll-toggle {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        z-index: 120;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+        padding: 12px 16px;
+        background: rgba(13, 17, 23, 0.88);
+        color: var(--text);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.24);
+        cursor: pointer;
+        transition: transform var(--transition), border-color var(--transition), color var(--transition),
+          box-shadow var(--transition), background var(--transition);
+      }
+
+      .scroll-toggle:hover {
+        transform: translateY(-2px);
+        border-color: rgba(0, 229, 192, 0.28);
+        color: var(--accent);
+        box-shadow: 0 0 24px rgba(0, 229, 192, 0.12);
+      }
+
+      .scroll-toggle-label {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .scroll-toggle-arrow {
+        --arrow-rotation: 45deg;
+        width: 12px;
+        height: 12px;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        animation: bounce 1.8s infinite;
+      }
+
+      .scroll-toggle.is-up .scroll-toggle-arrow {
+        --arrow-rotation: 225deg;
+      }
+
+      .stats-strip {
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 42px 0;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .stat {
+        padding: 10px 28px;
+        text-align: center;
+      }
+
+      .stat + .stat {
+        border-left: 1px solid var(--border);
+      }
+
+      .stat strong {
+        display: block;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(32px, 5vw, 48px);
+        color: var(--accent);
+      }
+
+      .stat span {
+        display: block;
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .section-heading {
+        max-width: 720px;
+        font-size: clamp(34px, 5vw, 48px);
+        line-height: 1.1;
+      }
+
+      .capabilities-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        margin-top: 52px;
+      }
+
+      .capability-card,
+      .faq-item,
+      .step-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+      }
+
+      .capability-card {
+        border-radius: 16px;
+        padding: 32px;
+        transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+      }
+
+      .capability-card:hover {
+        transform: scale(1.02);
+        border-color: rgba(0, 229, 192, 0.35);
+        box-shadow: 0 0 28px rgba(0, 229, 192, 0.08);
+      }
+
+      .capability-icon {
+        width: 56px;
+        height: 56px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 22px;
+        border-radius: 14px;
+        background: rgba(124, 95, 255, 0.08);
+        color: var(--accent-2);
+      }
+
+      .capability-card h3 {
+        font-size: 20px;
+      }
+
+      .capability-card p {
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      .process-section {
+        background: var(--surface);
+      }
+
+      .steps-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px;
+        margin-top: 58px;
+      }
+
+      .steps-grid::before {
+        content: "";
+        position: absolute;
+        top: 86px;
+        left: 12%;
+        right: 12%;
+        border-top: 1px dashed rgba(255, 255, 255, 0.1);
+      }
+
+      .step-card {
+        position: relative;
+        z-index: 1;
+        border-radius: 22px;
+        padding: 34px 30px;
+        background: linear-gradient(180deg, rgba(16, 22, 33, 0.82), rgba(13, 17, 23, 0.98));
+      }
+
+      .step-number {
+        display: block;
+        margin-bottom: 18px;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 64px;
+        line-height: 1;
+        color: rgba(0, 229, 192, 0.1);
+      }
+
+      .step-icon {
+        width: 54px;
+        height: 54px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        background: rgba(124, 95, 255, 0.08);
+        color: var(--accent);
+      }
+
+      .step-card h3 {
+        margin-top: 22px;
+        font-size: 22px;
+      }
+
+      .step-card p {
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.75;
+      }
+
+      .manifesto {
+        background:
+          radial-gradient(circle at center, rgba(124, 95, 255, 0.08), transparent 46%),
+          linear-gradient(180deg, rgba(8, 11, 18, 0.98), rgba(8, 11, 18, 1));
+        text-align: center;
+      }
+
+      .manifesto blockquote {
+        max-width: 800px;
+        margin: 0 auto;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(24px, 4vw, 40px);
+        font-style: italic;
+        line-height: 1.35;
+      }
+
+      .manifesto cite {
+        display: inline-block;
+        margin-top: 18px;
+        color: var(--muted);
+        font-style: normal;
+        font-size: 14px;
+      }
+
+      .stack-copy {
+        max-width: 620px;
+        margin-top: 16px;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .marquee {
+        position: relative;
+        overflow: hidden;
+        margin-top: 44px;
+        mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+      }
+
+      .marquee-track {
+        display: flex;
+        width: max-content;
+        gap: 14px;
+        animation: marquee 24s linear infinite;
+      }
+
+      .tech-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+        padding: 8px 20px;
+        background: var(--surface);
+        color: var(--muted);
+        white-space: nowrap;
+        font-size: 13px;
+      }
+
+      .early-access {
+        background: var(--surface);
+      }
+
+      .early-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+        gap: 38px;
+        align-items: center;
+      }
+
+      .early-copy {
+        color: var(--muted);
+        line-height: 1.85;
+        font-size: 16px;
+        margin-top: 18px;
+        max-width: 680px;
+      }
+
+      .access-panel {
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 28px;
+        background: linear-gradient(180deg, rgba(16, 22, 33, 0.95), rgba(13, 17, 23, 1));
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.22);
+      }
+
+      .access-form {
+        display: flex;
+        gap: 12px;
+      }
+
+      .access-input {
+        flex: 1;
+        min-width: 0;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 14px 16px;
+        background: rgba(8, 11, 18, 0.8);
+        color: var(--text);
+        outline: none;
+        transition: border-color var(--transition), box-shadow var(--transition);
+      }
+
+      .access-input::placeholder {
+        color: #69708f;
+      }
+
+      .access-input:focus {
+        border-color: rgba(0, 229, 192, 0.45);
+        box-shadow: 0 0 0 3px rgba(0, 229, 192, 0.08);
+      }
+
+      .form-note,
+      .form-status {
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .form-status {
+        min-height: 20px;
+        color: var(--accent);
+      }
+
+      .faq-list {
+        display: grid;
+        gap: 16px;
+        margin-top: 52px;
+      }
+
+      .faq-item {
+        border-radius: 16px;
+        overflow: hidden;
+        transition: border-color var(--transition), box-shadow var(--transition);
+      }
+
+      .faq-item[open] {
+        border-color: rgba(0, 229, 192, 0.22);
+        box-shadow: 0 0 26px rgba(0, 229, 192, 0.06);
+      }
+
+      .faq-item summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        list-style: none;
+        cursor: pointer;
+        padding: 24px 26px;
+      }
+
+      .faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-question {
+        color: var(--text);
+        font-size: 16px;
+        font-weight: 500;
+      }
+
+      .faq-arrow {
+        flex: 0 0 auto;
+        width: 14px;
+        height: 14px;
+        border-right: 2px solid var(--muted);
+        border-bottom: 2px solid var(--muted);
+        transform: rotate(45deg);
+        transition: transform var(--transition), border-color var(--transition);
+      }
+
+      .faq-item[open] .faq-arrow {
+        transform: rotate(225deg);
+        border-color: var(--accent);
+      }
+
+      .faq-answer {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows var(--transition);
+      }
+
+      .faq-item[open] .faq-answer {
+        grid-template-rows: 1fr;
+      }
+
+      .faq-answer-inner {
+        overflow: hidden;
+      }
+
+      .faq-answer p {
+        padding: 0 26px 24px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.75;
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--border);
+        padding-top: 34px;
+      }
+
+      .footer-main {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: 26px;
+        align-items: center;
+      }
+
+      .footer-brand {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .footer-brand .tagline {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .footer-links,
+      .social-links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .footer-links a,
+      .social-links a {
+        color: var(--muted);
+        transition: color var(--transition), transform var(--transition);
+      }
+
+      .footer-links a:hover,
+      .social-links a:hover {
+        color: var(--accent);
+        transform: translateY(-1px);
+      }
+
+      .social-links a {
+        display: inline-flex;
+      }
+
+      .social-links svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .footer-bottom {
+        padding: 22px 0 32px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: rotate(var(--arrow-rotation)) translate(0, 0);
+        }
+        50% {
+          transform: rotate(var(--arrow-rotation)) translate(5px, 5px);
+        }
+      }
+
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      @media (max-width: 1024px) {
+        .section {
+          padding: 96px 0;
+        }
+
+        .stats-grid,
+        .capabilities-grid,
+        .steps-grid,
+        .early-grid,
+        .footer-main {
+          grid-template-columns: 1fr;
+        }
+
+        .steps-grid::before {
+          display: none;
+        }
+
+        .early-grid {
+          gap: 28px;
+        }
+
+        .footer-main {
+          justify-items: start;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .container {
+          width: min(var(--max-width), calc(100% - 28px));
+        }
+
+        .section {
+          padding: 84px 0;
+        }
+
+        .header-inner {
+          min-height: 72px;
+        }
+
+        .eyebrow-wordmark {
+          font-size: 18px;
+        }
+
+        .header-cta {
+          padding: 11px 16px;
+          font-size: 13px;
+        }
+
+        .scroll-toggle {
+          right: 14px;
+          bottom: 14px;
+          padding: 11px 14px;
+        }
+
+        .scroll-toggle-label {
+          font-size: 11px;
+        }
+
+        .hero {
+          min-height: 100svh;
+          padding-top: 112px;
+        }
+
+        .hero-copy {
+          font-size: 16px;
+        }
+
+        .hero-actions {
+          flex-direction: column;
+          width: 100%;
+        }
+
+        .primary-button,
+        .secondary-link {
+          width: 100%;
+          justify-content: center;
+        }
+
+        .stats-grid {
+          gap: 0;
+        }
+
+        .stat {
+          padding: 22px 10px;
+        }
+
+        .stat + .stat {
+          border-left: 0;
+          border-top: 1px solid var(--border);
+        }
+
+        .access-form {
+          flex-direction: column;
+        }
+
+        .footer-links,
+        .social-links {
+          flex-wrap: wrap;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <div class="page-shell" id="top">
+      <header class="site-header">
+        <div class="container header-inner">
+          <a class="eyebrow-wordmark" href="#top">[ Josla Tech ]</a>
+          <a class="header-cta" href="#early-access">Get Early Access</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+          <div class="hero-overlay" aria-hidden="true"></div>
+          <div class="container hero-content reveal">
+            <div class="hero-label">AI &amp; Automation Studio</div>
+            <h1>The future runs on intelligence. We're building the engine.</h1>
+            <p class="hero-copy">
+              Josla Tech engineers custom AI systems, autonomous agents, and intelligent automation
+              — built for businesses that refuse to stay slow.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-button" href="#early-access">Start the Conversation</a>
+              <a class="secondary-link" href="#capabilities">See what we build ↓</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-strip reveal">
+          <div class="container stats-grid">
+            <div class="stat">
+              <strong>10x</strong>
+              <span>Faster than manual workflows</span>
+            </div>
+            <div class="stat">
+              <strong>100%</strong>
+              <span>Custom built, zero templates</span>
+            </div>
+            <div class="stat">
+              <strong>24/7</strong>
+              <span>Autonomous systems that never sleep</span>
+            </div>
+            <div class="stat">
+              <strong>0</strong>
+              <span>Bloat. All signal, no noise</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section reveal" id="capabilities">
+          <div class="container">
+            <div class="section-label">Capabilities</div>
+            <h2 class="section-heading">Built for the intelligence era.</h2>
+            <div class="capabilities-grid">
+              <article class="capability-card">
+                <div class="capability-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 25v-3.2a6.2 6.2 0 0 1-2.8-5.1A7.8 7.8 0 0 1 16 9a7.8 7.8 0 0 1 7.8 7.7 6.2 6.2 0 0 1-2.8 5.1V25" />
+                    <path d="M13 28h6" />
+                    <path d="M12.5 22h7" />
+                    <path d="M16 9V5" />
+                  </svg>
+                </div>
+                <h3>AI Agents</h3>
+                <p>
+                  Autonomous systems that think, decide, and act. Deploy intelligent agents that
+                  handle complex tasks without hand-holding.
+                </p>
+              </article>
+
+              <article class="capability-card">
+                <div class="capability-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 6h6l1 3 3 1v6l-3 1-1 3h-6l-1-3-3-1v-6l3-1 1-3Z" />
+                    <circle cx="16" cy="16" r="3.2" />
+                    <path d="M6 24h8" />
+                    <path d="M18 24h8" />
+                  </svg>
+                </div>
+                <h3>Process Automation</h3>
+                <p>
+                  Kill the repetitive. We map your workflows and automate every bottleneck so your
+                  team focuses on what actually moves the needle.
+                </p>
+              </article>
+
+              <article class="capability-card">
+                <div class="capability-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="7" cy="9" r="3" />
+                    <circle cx="25" cy="9" r="3" />
+                    <circle cx="16" cy="24" r="3" />
+                    <path d="M9.7 10.4 13.8 14" />
+                    <path d="M22.3 10.4 18.2 14" />
+                    <path d="M14.6 21.2 9.1 11.8" />
+                    <path d="M17.4 21.2 22.9 11.8" />
+                  </svg>
+                </div>
+                <h3>Smart Integrations</h3>
+                <p>
+                  Your tools, your data, your stack — wired together intelligently. No more
+                  copy-pasting between systems.
+                </p>
+              </article>
+
+              <article class="capability-card">
+                <div class="capability-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m16 5 2.2 5.8L24 13l-5 3.7L20.8 23 16 19.8 11.2 23l1.8-6.3L8 13l5.8-2.2L16 5Z" />
+                    <path d="M7 25h18" />
+                  </svg>
+                </div>
+                <h3>Custom AI Solutions</h3>
+                <p>
+                  No off-the-shelf nonsense. We engineer solutions for your exact problem, from
+                  scratch, with precision.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section process-section reveal">
+          <div class="container">
+            <div class="section-label">Process</div>
+            <h2 class="section-heading">Simple process. Powerful results.</h2>
+            <div class="steps-grid">
+              <article class="step-card">
+                <span class="step-number">01</span>
+                <div class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 24V9h18v15" />
+                    <path d="M11 13h10" />
+                    <path d="M11 18h6" />
+                    <path d="M10 24h12" />
+                  </svg>
+                </div>
+                <h3>We Listen</h3>
+                <p>
+                  Tell us your biggest operational headaches. We dig deep into how your business
+                  actually runs.
+                </p>
+              </article>
+
+              <article class="step-card">
+                <span class="step-number">02</span>
+                <div class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 6h12v6H10z" />
+                    <path d="M7 17h18v9H7z" />
+                    <path d="M16 12v5" />
+                  </svg>
+                </div>
+                <h3>We Engineer</h3>
+                <p>
+                  We design and build your custom AI system — agents, automations, integrations,
+                  all of it.
+                </p>
+              </article>
+
+              <article class="step-card">
+                <span class="step-number">03</span>
+                <div class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 22V10l10-4 10 4v12l-10 4-10-4Z" />
+                    <path d="m12 16 3 3 5-6" />
+                  </svg>
+                </div>
+                <h3>You Scale</h3>
+                <p>
+                  Deploy, monitor, and watch your business operate at a level that wasn't possible
+                  before.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section manifesto reveal">
+          <div class="container">
+            <blockquote>
+              “Most companies adapt to technology. We build the technology others adapt to.”
+            </blockquote>
+            <cite>— Josla Tech</cite>
+          </div>
+        </section>
+
+        <section class="section reveal">
+          <div class="container">
+            <div class="section-label">Our Stack</div>
+            <h2 class="section-heading">We work with the best tools in the game.</h2>
+            <p class="stack-copy">
+              Modern AI delivery takes more than a model API. We architect the whole system around
+              reliability, data flow, deployment, and real business outcomes.
+            </p>
+            <div class="marquee" aria-label="Technology stack">
+              <div class="marquee-track">
+                <span class="tech-badge">OpenAI</span>
+                <span class="tech-badge">LangChain</span>
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">FastAPI</span>
+                <span class="tech-badge">AWS</span>
+                <span class="tech-badge">PostgreSQL</span>
+                <span class="tech-badge">React</span>
+                <span class="tech-badge">Docker</span>
+                <span class="tech-badge">Pinecone</span>
+                <span class="tech-badge">Hugging Face</span>
+                <span class="tech-badge">Node.js</span>
+                <span class="tech-badge">Zapier</span>
+                <span class="tech-badge">OpenAI</span>
+                <span class="tech-badge">LangChain</span>
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">FastAPI</span>
+                <span class="tech-badge">AWS</span>
+                <span class="tech-badge">PostgreSQL</span>
+                <span class="tech-badge">React</span>
+                <span class="tech-badge">Docker</span>
+                <span class="tech-badge">Pinecone</span>
+                <span class="tech-badge">Hugging Face</span>
+                <span class="tech-badge">Node.js</span>
+                <span class="tech-badge">Zapier</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section early-access reveal" id="early-access">
+          <div class="container early-grid">
+            <div>
+              <div class="section-label">Get In Early</div>
+              <h2 class="section-heading">We're onboarding our first clients. Limited spots.</h2>
+              <p class="early-copy">
+                If you're serious about using AI to transform how your business operates, let's
+                talk. We're selective about who we work with — because great results require real
+                commitment.
+              </p>
+            </div>
+            <div class="access-panel">
+              <form class="access-form" id="access-form">
+                <input
+                  class="access-input"
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="your@email.com"
+                  aria-label="Email address"
+                  required
+                />
+                <button class="form-button" type="submit">Request Access</button>
+              </form>
+              <div class="form-status" id="form-status" aria-live="polite"></div>
+              <p class="form-note">No spam. No pitch decks. Just a real conversation.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section reveal" id="faq">
+          <div class="container">
+            <div class="section-label">FAQ</div>
+            <h2 class="section-heading">Questions? We've got answers.</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>
+                  <span class="faq-question">Are you taking on clients right now?</span>
+                  <span class="faq-arrow" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <div class="faq-answer-inner">
+                    <p>
+                      Yes, selectively. We're focused on finding the right early partners —
+                      businesses where we can make a real, measurable impact.
+                    </p>
+                  </div>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span class="faq-question">What industries do you work in?</span>
+                  <span class="faq-arrow" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <div class="faq-answer-inner">
+                    <p>
+                      Anywhere there's repetitive work, data, or decisions that slow things down.
+                      We've looked at everything from logistics to finance to e-commerce.
+                    </p>
+                  </div>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span class="faq-question">Do you need a big company to work with you?</span>
+                  <span class="faq-arrow" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <div class="faq-answer-inner">
+                    <p>
+                      Not at all. If you have a real problem and the will to fix it, we want to
+                      talk.
+                    </p>
+                  </div>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span class="faq-question">How long does it take to build something?</span>
+                  <span class="faq-arrow" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <div class="faq-answer-inner">
+                    <p>
+                      Depends entirely on the scope. Simple automations can go live in days. Complex
+                      AI systems take weeks. We'll be straight with you from day one.
+                    </p>
+                  </div>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span class="faq-question">How do I get started?</span>
+                  <span class="faq-arrow" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-answer">
+                  <div class="faq-answer-inner">
+                    <p>
+                      Hit the "Get Early Access" button, drop your email, and we'll reach out
+                      within 24 hours.
+                    </p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer section">
+        <div class="container">
+          <div class="footer-main">
+            <div class="footer-brand">
+              <span class="eyebrow-wordmark">[ Josla Tech ]</span>
+              <span class="tagline">Intelligence, Engineered.</span>
+            </div>
+            <div class="footer-links">
+              <a href="#top">Privacy</a>
+              <a href="#early-access">Contact</a>
+            </div>
+            <div class="social-links">
+              <a href="#" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-12h4v2" />
+                  <path d="M2 9h4v12H2z" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+              </a>
+              <a href="#" aria-label="Twitter X">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4 20 20" />
+                  <path d="M20 4 4 20" />
+                </svg>
+              </a>
+              <a href="#" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18c-4 1.5-4-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.7A5.2 5.2 0 0 0 19 4.2 4.8 4.8 0 0 0 18.9 1S17.7.7 15 2.5a13.3 13.3 0 0 0-6 0C6.3.7 5.1 1 5.1 1A4.8 4.8 0 0 0 5 4.2a5.2 5.2 0 0 0-1.3 3.6c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-.9 2.6V21" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="footer-bottom">© 2026 Josla Tech LLC. All rights reserved.</div>
+        </div>
+      </footer>
+
+      <button class="scroll-toggle" id="scroll-toggle" type="button" aria-label="Scroll down">
+        <span class="scroll-toggle-label" id="scroll-toggle-label">Scroll down</span>
+        <span class="scroll-toggle-arrow" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <script>
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+
+      document.querySelectorAll(".reveal").forEach((element) => {
+        revealObserver.observe(element);
+      });
+
+      document.querySelectorAll(".faq-item").forEach((item) => {
+        item.addEventListener("toggle", () => {
+          if (!item.open) {
+            return;
+          }
+
+          document.querySelectorAll(".faq-item").forEach((otherItem) => {
+            if (otherItem !== item) {
+              otherItem.open = false;
+            }
+          });
+        });
+      });
+
+      const accessForm = document.getElementById("access-form");
+      const formStatus = document.getElementById("form-status");
+      const scrollToggle = document.getElementById("scroll-toggle");
+      const scrollToggleLabel = document.getElementById("scroll-toggle-label");
+
+      accessForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const email = new FormData(accessForm).get("email");
+
+        if (!email) {
+          formStatus.textContent = "Drop your email and we'll take it from there.";
+          return;
+        }
+
+        formStatus.textContent = `Request received for ${email}. We'll reach out within 24 hours.`;
+        accessForm.reset();
+      });
+
+      function atPageBottom() {
+        return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+      }
+
+      function updateScrollToggle() {
+        const isBottom = atPageBottom();
+        scrollToggle.classList.toggle("is-up", isBottom);
+        scrollToggleLabel.textContent = isBottom ? "Scroll up" : "Scroll down";
+        scrollToggle.setAttribute("aria-label", isBottom ? "Scroll up" : "Scroll down");
+      }
+
+      scrollToggle.addEventListener("click", () => {
+        if (atPageBottom()) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+
+        window.scrollBy({ top: window.innerHeight * 0.92, behavior: "smooth" });
+      });
+
+      window.addEventListener("scroll", updateScrollToggle, { passive: true });
+      window.addEventListener("resize", updateScrollToggle);
+      updateScrollToggle();
+
+      const canvas = document.getElementById("hero-canvas");
+      const context = canvas.getContext("2d");
+      const heroSection = canvas.closest(".hero");
+      let animationFrame = null;
+      let particles = [];
+      let canvasWidth = 0;
+      let canvasHeight = 0;
+      const particleCount = () => Math.min(80, Math.max(34, Math.floor(window.innerWidth / 18)));
+
+      function resizeCanvas() {
+        const ratio = window.devicePixelRatio || 1;
+        canvasWidth = heroSection.offsetWidth;
+        canvasHeight = heroSection.offsetHeight;
+        canvas.width = canvasWidth * ratio;
+        canvas.height = canvasHeight * ratio;
+        canvas.style.width = canvasWidth + "px";
+        canvas.style.height = canvasHeight + "px";
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        createParticles();
+      }
+
+      function createParticles() {
+        particles = Array.from({ length: particleCount() }, () => ({
+          x: Math.random() * canvasWidth,
+          y: Math.random() * canvasHeight,
+          vx: (Math.random() - 0.5) * 0.32,
+          vy: (Math.random() - 0.5) * 0.32,
+          radius: Math.random() * 1.9 + 0.6,
+        }));
+      }
+
+      function drawParticles() {
+        context.clearRect(0, 0, canvasWidth, canvasHeight);
+
+        for (let i = 0; i < particles.length; i += 1) {
+          const particle = particles[i];
+          particle.x += particle.vx;
+          particle.y += particle.vy;
+
+          if (particle.x < 0 || particle.x > canvasWidth) {
+            particle.vx *= -1;
+          }
+
+          if (particle.y < 0 || particle.y > canvasHeight) {
+            particle.vy *= -1;
+          }
+
+          context.beginPath();
+          context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+          context.fillStyle = "rgba(0, 229, 192, 0.55)";
+          context.fill();
+
+          for (let j = i + 1; j < particles.length; j += 1) {
+            const other = particles[j];
+            const dx = particle.x - other.x;
+            const dy = particle.y - other.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 120) {
+              const alpha = (1 - distance / 120) * 0.15;
+              context.beginPath();
+              context.moveTo(particle.x, particle.y);
+              context.lineTo(other.x, other.y);
+              context.strokeStyle = `rgba(0, 229, 192, ${alpha})`;
+              context.lineWidth = 1;
+              context.stroke();
+            }
+          }
+        }
+
+        animationFrame = window.requestAnimationFrame(drawParticles);
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+      drawParticles();
+
+      window.addEventListener("beforeunload", () => {
+        if (animationFrame) {
+          window.cancelAnimationFrame(animationFrame);
+        }
+      });
+    </script>
   </body>
 </html>
